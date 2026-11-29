@@ -20,7 +20,6 @@
     --color-border-subtle: rgba(179, 160, 128, 0.25);
 }
 
-/* GLOBAL */
 
 * {
     box-sizing: border-box;
@@ -44,7 +43,6 @@ body {
     line-height: 1.6;
 }
 
-/* HEADER */
 
 header {
     max-width: 1050px;
@@ -103,7 +101,6 @@ nav a:hover {
     color: var(--color-text);
 }
 
-/* MAIN */
 
 main {
     max-width: 1050px;
@@ -147,7 +144,6 @@ p {
     max-width: 720px;
 }
 
-/* INTRO TEXT */
 
 main > section:first-child p {
     max-width: none;
@@ -168,7 +164,6 @@ a:hover {
     color: var(--color-text);
 }
 
-/* PROJECTS / NEWS */
 
 article {
     padding: 18px 0;
@@ -191,7 +186,6 @@ article a {
     margin-top: 4px;
 }
 
-/* DEVLOGS */
 
 .devlog-button {
     width: 100%;
@@ -239,14 +233,12 @@ article a {
     display: block;
 }
 
-/* SOCIALS */
 
 .socials img {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
 }
 
-/* FOOTER */
 
 footer {
     max-width: 1050px;
@@ -268,7 +260,6 @@ footer a:hover {
     text-underline-offset: 3px;
 }
 
-/* INTERACTION / ACCESSIBILITY */
 
 ::selection {
     background: var(--color-heading);
@@ -281,7 +272,6 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-/* MOBILE */
 
 @media (max-width: 700px) {
 
@@ -314,7 +304,6 @@ button:focus-visible {
     }
 }
 
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     html {
