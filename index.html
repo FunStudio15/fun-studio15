@@ -6,10 +6,10 @@
     <link rel="preload" as="image" href="backgroundfreeze.png" fetchpriority="high">
 
       <title>Fun_Studio15</title>
-
+  
   <!--Open Graph Site Name-->
   <meta property="og:site_name" content="Fun_Studio15" />
-
+  
 <link rel="icon" type="image/jpeg" href="Logo_LowRes.jpg">
 <link rel="apple-touch-icon" href="Logo_LowRes.jpg">
 
@@ -23,52 +23,18 @@
       "url" : "https://funstudio15.github.io/fun-studio15/"
     }
   </script>
-
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- Latest News Indicator -->
-    <style>
-    .news-latest-indicator {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-
-        background: #ff0000;
-        border: 1px solid rgba(255, 120, 120, 0.65);
-
-        box-shadow:
-            inset 0 0 3px rgba(255, 100, 100, 0.65),
-            inset 0 0 6px rgba(255, 50, 50, 0.35),
-            0 0 8px rgba(255, 0, 0, 0.48),
-            0 0 16px rgba(255, 0, 0, 0.27);
-
-        z-index: 10;
-        pointer-events: none;
-
-        animation: latestNewsBlink 4s linear infinite;
-    }
-
-    @keyframes latestNewsBlink {
-        0%   { opacity: 1; }
-        70%  { opacity: 0; }
-        100% { opacity: 0; }
-    }
-    </style>
-
 </head>
 
 
 <script src="script.js" defer></script>
 <body>
-
+    
 <!--Inconsistent from now-->
 <video
     class="background-video"
@@ -82,7 +48,7 @@
     <source src="background.mp4" type="video/mp4">
 </video>
 <!--Inconsistent until here-->
-
+    
 <header>
 
 <!--Not sure if this works yet-->
@@ -112,7 +78,7 @@
         Independent developer and music producer.
     </p>
 </section>
-
+        
         <section id="projects">
             <h2>Projects</h2>
 
@@ -162,8 +128,8 @@
                     contact.funstudio15@gmail.com
                 </a>
             </p>
-
-
+            
+            
             <p>
                 For legal concerns:
             </p>
@@ -187,15 +153,15 @@
                 <a href="https://soundcloud.com/funstudio15" target="_blank" rel="noopener noreferrer">
                     <img src="Soundcloud.svg" alt="SoundCloud">
                 </a>
-
+                
                 <a href="https://discord.gg/avQMpce3vv" target="_blank" rel="noopener noreferrer">
                     <img src="Discord.svg" alt="Discord">
                 </a>
-
+                
                 <a href="https://www.tiktok.com/@fun_studio15" target="_blank" rel="noopener noreferrer">
                     <img src="TikTok.svg" alt="Tiktok">
                 </a>
-
+                                
                 <a href="https://www.reddit.com/user/Fun_Studio15/" target="_blank" rel="noopener noreferrer">
                     <img src="Reddit.svg" alt="Reddit">
                 </a>
@@ -217,62 +183,4 @@
 <script>
     document.getElementById("year").textContent =
         new Date().getFullYear();
-
-
-            <!--indicator-->
-                
-    const newsContainer = document.querySelector("#news > div");
-
-
-    if (newsContainer) {
-
-        function updateLatestNewsIndicator() {
-
-
-            const latestNews = newsContainer.firstElementChild;
-
-            if (!latestNews) return;
-
-
-            const existing = newsContainer.querySelector(
-                ".news-latest-indicator"
-            );
-
-            if (existing && existing.parentElement === latestNews) {
-                return;
-            }
-
-
-            if (existing) {
-                existing.remove();
-            }
-
-            if (getComputedStyle(latestNews).position === "static") {
-                latestNews.style.position = "relative";
-            }
-
-        
-            const indicator = document.createElement("span");
-
-            indicator.className = "news-latest-indicator";
-            indicator.setAttribute("role", "img");
-            indicator.setAttribute("aria-label", "Latest news");
-            indicator.title = "Latest news";
-
-            latestNews.appendChild(indicator);
-        }
-
-
-        updateLatestNewsIndicator();
-
-    
-        const newsObserver = new MutationObserver(() => {
-            updateLatestNewsIndicator();
-        });
-
-        newsObserver.observe(newsContainer, {
-            childList: true,
-            subtree: true
-        });
-    }
 </script>
