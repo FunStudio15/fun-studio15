@@ -8,7 +8,7 @@
 
     <title>Archive | Fun_Studio15</title>
 
-    <meta property="og:site_name" content="Fun_Studio15" />
+    <meta property="og:site_name" content="Fun_Studio15">
 
     <link rel="icon" type="image/jpeg" href="../Logo_LowRes.jpg">
     <link rel="apple-touch-icon" href="../Logo_LowRes.jpg">
@@ -24,12 +24,148 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../style.css">
+
+    <style>
+
+/* ==============================
+   ARCHIVE INTRO
+============================== */
+
+.archive-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(5, 6, 9, 0.96);
+
+    pointer-events: none;
+
+    animation: intro-background 2.4s ease forwards;
+}
+
+.archive-intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.archive-intro h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+    color: white;
+
+    margin: 0;
+    opacity: 0;
+
+    animation: intro-title 2.4s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+.archive-loading {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 11px;
+
+    letter-spacing: 0.2em;
+    color: #888;
+
+    animation: loading-fade 0.8s ease forwards;
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes intro-title {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(-37vh) scale(0.72);
+    }
+
+}
+
+@keyframes intro-background {
+
+    0%, 55% {
+        background: rgba(5, 6, 9, 0.96);
+    }
+
+    100% {
+        background: transparent;
+    }
+
+}
+
+@keyframes loading-fade {
+
+    0%, 40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .archive-intro {
+        animation: none;
+        background: transparent;
+    }
+
+    .archive-intro h1 {
+        animation: none;
+        opacity: 1;
+        transform: translateY(-37vh) scale(0.72);
+    }
+
+    .archive-loading {
+        display: none;
+    }
+
+}
+
+    </style>
 </head>
 
-<body style="min-height:100vh; display:flex; flex-direction:column;">
+
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+
+
+    <!-- BACKGROUND VIDEO -->
 
     <video
         class="background-video"
@@ -41,19 +177,52 @@
         poster="../backgroundfreeze.png">
 
         <source src="../background.mp4" type="video/mp4">
+
     </video>
 
-    <main style="flex:1;">
+
+    <!-- ARCHIVE INTRO -->
+
+    <div class="archive-intro">
+
+        <div class="archive-intro-content">
+
+            <span class="archive-loading">
+                INITIALIZING...
+            </span>
+
+            <h1>ARCHIVE</h1>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main style="flex: 1;">
+
     </main>
 
-    <footer style="margin-top:auto;">
+
+    <!-- FOOTER -->
+
+    <footer style="margin-top: auto;">
+
         © 2024–<span id="year"></span> Fun_Studio15
+
     </footer>
 
+
+    <!-- YEAR SYSTEM -->
+
     <script>
+
         document.getElementById("year").textContent =
             new Date().getFullYear();
+
     </script>
+
 
 </body>
 </html>
