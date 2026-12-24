@@ -117,7 +117,7 @@
     width: min(760px, 88%);
     margin: 0 auto;
 
-    padding-top: 33vh;
+    padding-top: 48vh;
     padding-bottom: 90px;
 }
 
@@ -216,7 +216,8 @@
 
 @media (max-width: 600px) {
     .archive-content {
-        padding-top: 32vh;
+        padding-top: 45vh;
+        padding-bottom: 60px;
     }
 
     .archive-year {
@@ -317,19 +318,10 @@
 
     <script>
 
-        /* ==============================
-           CONFIGURATION
-        ============================== */
-
         const GITHUB_API =
             "https://api.github.com/repos/FunStudio15/fun-studio15/contents/archive";
 
         const FALLBACK_YEARS = ["2026"];
-
-
-        /* ==============================
-           RENDER YEARS
-        ============================== */
 
         const archiveContainer =
             document.getElementById("archiveYears");
@@ -371,10 +363,6 @@
         }
 
 
-        /* ==============================
-           SCAN GITHUB FOLDERS
-        ============================== */
-
         async function loadArchiveYears() {
 
             try {
@@ -392,16 +380,12 @@
                 const contents = await response.json();
 
                 const years = contents
-
                     .filter(item =>
                         item.type === "dir" &&
                         /^\d{4}$/.test(item.name)
                     )
-
                     .map(item => item.name)
-
                     .sort((a, b) => Number(b) - Number(a));
-
 
                 renderYears(years);
 
@@ -416,10 +400,6 @@
         }
 
 
-        /* ==============================
-           INITIALIZE
-        ============================== */
-
         loadArchiveYears();
 
 
@@ -431,4 +411,4 @@
     </script>
 
 </body>
-</html>
+</html
