@@ -113,12 +113,11 @@
    ARCHIVE LAYOUT
 ============================== */
 
-.archive-content {
+#archive-content {
     width: min(760px, 88%);
-    margin: 0 auto;
 
-    padding-top: 48vh;
-    padding-bottom: 90px;
+    margin: 25vh auto 0 !important;
+    padding: 0 0 90px !important;
 }
 
 
@@ -126,7 +125,7 @@
    YEAR SELECTION
 ============================== */
 
-.archive-years {
+#archive-years {
     display: flex;
     flex-direction: column;
 }
@@ -188,6 +187,7 @@
 
 .archive-year-arrow {
     font-size: 19px;
+
     transition: transform 0.2s ease;
 }
 
@@ -215,9 +215,9 @@
 ============================== */
 
 @media (max-width: 600px) {
-    .archive-content {
-        padding-top: 45vh;
-        padding-bottom: 60px;
+    #archive-content {
+        margin-top: 23vh !important;
+        padding-bottom: 60px !important;
     }
 
     .archive-year {
@@ -286,11 +286,11 @@
 
     <!-- MAIN CONTENT -->
 
-    <main style="flex: 1;">
+    <main style="flex: 1; padding: 0; margin: 0;">
 
-        <section class="archive-content">
+        <div id="archive-content">
 
-            <div class="archive-years" id="archiveYears">
+            <div id="archive-years">
 
                 <div class="archive-status">
                     Loading archive...
@@ -298,7 +298,7 @@
 
             </div>
 
-        </section>
+        </div>
 
     </main>
 
@@ -324,7 +324,7 @@
         const FALLBACK_YEARS = ["2026"];
 
         const archiveContainer =
-            document.getElementById("archiveYears");
+            document.getElementById("archive-years");
 
 
         function renderYears(years) {
