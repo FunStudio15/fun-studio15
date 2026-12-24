@@ -32,6 +32,22 @@
     <style>
 
 /* ==============================
+   PAGE STRUCTURE
+============================== */
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==============================
    ARCHIVE INTRO
 ============================== */
 
@@ -110,14 +126,42 @@
 
 
 /* ==============================
+   MAIN CONTENT
+============================== */
+
+main.archive-main {
+    display: block !important;
+
+    flex: 1 0 auto;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+}
+
+
+/* ==============================
    ARCHIVE LAYOUT
 ============================== */
 
 #archive-content {
-    width: min(760px, 88%);
+    display: block;
 
-    margin: 25vh auto 0 !important;
-    padding: 0 0 90px !important;
+    width: min(760px, 88vw);
+    max-width: 760px;
+
+    box-sizing: border-box;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 245px 0 90px;
 }
 
 
@@ -128,12 +172,17 @@
 #archive-years {
     display: flex;
     flex-direction: column;
+
+    width: 100%;
 }
 
 .archive-year {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    width: 100%;
+    box-sizing: border-box;
 
     padding: 23px 4px;
 
@@ -211,13 +260,25 @@
 
 
 /* ==============================
+   FOOTER
+============================== */
+
+.archive-footer {
+    margin-top: auto;
+    width: 100%;
+}
+
+
+/* ==============================
    RESPONSIVE
 ============================== */
 
 @media (max-width: 600px) {
+
     #archive-content {
-        margin-top: 23vh !important;
-        padding-bottom: 60px !important;
+        width: 88vw;
+        padding-top: 210px;
+        padding-bottom: 60px;
     }
 
     .archive-year {
@@ -227,6 +288,7 @@
     .archive-year-action {
         gap: 7px;
     }
+
 }
 
 
@@ -235,6 +297,7 @@
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .archive-intro {
         animation: none;
         backdrop-filter: none;
@@ -252,13 +315,14 @@
     .archive-year-arrow {
         transition: none;
     }
+
 }
 
     </style>
 </head>
 
 
-<body style="min-height: 100vh; display: flex; flex-direction: column;">
+<body>
 
 
     <!-- BACKGROUND VIDEO -->
@@ -286,7 +350,7 @@
 
     <!-- MAIN CONTENT -->
 
-    <main style="flex: 1; padding: 0; margin: 0;">
+    <main class="archive-main">
 
         <div id="archive-content">
 
@@ -305,7 +369,7 @@
 
     <!-- FOOTER -->
 
-    <footer style="margin-top: auto;">
+    <footer class="archive-footer">
 
         © 2024–<span id="year"></span> Fun_Studio15
         <span class="footer-divider">·</span>
