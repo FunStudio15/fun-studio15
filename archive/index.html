@@ -1,39 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="preload" as="image" href="../backgroundfreeze.png" fetchpriority="high">
+    <link rel="preload" as="image" href="../../backgroundfreeze.png" fetchpriority="high">
 
-    <title>Archive | Fun_Studio15</title>
+    <title>2026 Archive | Fun_Studio15</title>
 
+    <meta name="description" content="The Fun_Studio15 archive for 2026.">
     <meta property="og:site_name" content="Fun_Studio15">
 
-    <link rel="icon" type="image/jpeg" href="../Logo_LowRes.jpg">
-    <link rel="apple-touch-icon" href="../Logo_LowRes.jpg">
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Fun_Studio15 Archive",
-        "url": "https://funstudio15.github.io/fun-studio15/archive/"
-    }
-    </script>
+    <link rel="icon" type="image/jpeg" href="../../Logo_LowRes.jpg">
+    <link rel="apple-touch-icon" href="../../Logo_LowRes.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../../style.css">
 
     <style>
 
-/* ARCHIVE INTRO */
+/* ==============================
+   INTRO
+============================== */
 
-.archive-intro {
+.year-intro {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -52,7 +47,7 @@
     animation: intro-blur 2.4s ease forwards;
 }
 
-.archive-intro h1 {
+.year-intro h1 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(42px, 7vw, 72px);
     font-weight: 700;
@@ -65,9 +60,6 @@
 
     animation: intro-title 2.4s cubic-bezier(.76, 0, .24, 1) forwards;
 }
-
-
-/* ANIMATIONS */
 
 @keyframes intro-title {
     0% {
@@ -82,7 +74,6 @@
 
     55% {
         opacity: 1;
-        transform: translateY(0);
     }
 
     100% {
@@ -106,17 +97,230 @@
 }
 
 
-/* REDUCED MOTION */
+/* ==============================
+   PAGE LAYOUT
+============================== */
+
+.year-content {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    padding-top: clamp(150px, 22vh, 230px);
+    padding-bottom: 80px;
+}
+
+.archive-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #aaa;
+    text-decoration: none;
+
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+.archive-back:hover {
+    color: white;
+}
+
+.year-heading {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.year-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 0;
+}
+
+.year-heading p {
+    margin-top: 8px;
+    color: #999;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   CATEGORY FILTERS
+============================== */
+
+.archive-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 35px;
+}
+
+.archive-filter {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(20,20,20,0.25);
+
+    color: #aaa;
+
+    padding: 9px 16px;
+    border-radius: 4px;
+
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.archive-filter:hover,
+.archive-filter.active {
+    color: white;
+    border-color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.09);
+}
+
+
+/* ==============================
+   ENTRY GRID
+============================== */
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.archive-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(10,10,10,0.25);
+
+    border-radius: 5px;
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.archive-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(10,10,10,0.4);
+}
+
+.archive-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.archive-card-content {
+    padding: 20px;
+}
+
+.archive-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #999;
+    font-size: 11px;
+    font-family: 'Fira Sans', sans-serif;
+
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.archive-card-category {
+    color: #ddd;
+}
+
+.archive-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+
+    margin: 14px 0 9px;
+}
+
+.archive-card-description {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.archive-card-link {
+    display: inline-block;
+    margin-top: 18px;
+
+    color: #ddd;
+    font-size: 12px;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.archive-card-link:hover {
+    color: white;
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.archive-empty {
+    padding: 65px 20px;
+
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    color: #999;
+    font-size: 13px;
+}
+
+.archive-empty h3 {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 650px) {
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .year-heading {
+        margin-top: 25px;
+    }
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .archive-intro {
+    .year-intro {
         animation: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: transparent;
     }
 
-    .archive-intro h1 {
+    .year-intro h1 {
         animation: none;
         opacity: 1;
         transform: translateY(-37vh);
@@ -129,6 +333,7 @@
 
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 
+
     <!-- BACKGROUND VIDEO -->
 
     <video
@@ -138,23 +343,46 @@
         loop
         playsinline
         preload="auto"
-        poster="../backgroundfreeze.png">
+        poster="../../backgroundfreeze.png">
 
-        <source src="../background.mp4" type="video/mp4">
+        <source src="../../background.mp4" type="video/mp4">
 
     </video>
 
 
-    <!-- ARCHIVE INTRO -->
+    <!-- YEAR INTRO -->
 
-    <div class="archive-intro">
-        <h1>ARCHIVE</h1>
+    <div class="year-intro">
+        <h1>2026</h1>
     </div>
 
 
     <!-- MAIN CONTENT -->
 
     <main style="flex: 1;">
+
+        <div class="year-content">
+
+            <a class="archive-back" href="../">
+                ← ALL YEARS
+            </a>
+
+            <div class="year-heading">
+                <h2>2026</h2>
+                <p>Archive of Fun_Studio15 publications.</p>
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="archive-filters" id="archiveFilters"></div>
+
+
+            <!-- ENTRIES -->
+
+            <div class="archive-grid" id="archiveGrid"></div>
+
+        </div>
 
     </main>
 
@@ -166,11 +394,219 @@
     </footer>
 
 
-    <!-- YEAR SYSTEM -->
+    <!-- ARCHIVE SYSTEM -->
 
     <script>
+
+        /* ==============================
+           ADD NEW ENTRIES HERE
+        ============================== */
+
+        const archiveEntries = [
+
+            /*
+            EXAMPLE:
+
+            {
+                date: "2026-12-24",
+                category: "News",
+                title: "Example News",
+                description: "Description of your publication.",
+                image: "../../assets/images/example.png",
+                link: "https://example.com"
+            },
+
+            AVAILABLE CATEGORIES:
+            News
+            Media
+            Projects
+            Releases
+
+            image and link are optional.
+            */
+
+        ];
+
+
+        /* ==============================
+           ARCHIVE RENDERING
+        ============================== */
+
+        const grid = document.getElementById("archiveGrid");
+        const filters = document.getElementById("archiveFilters");
+
+        let activeCategory = "All";
+
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+
+        function formatDate(date) {
+            const parsed = new Date(date + "T12:00:00");
+
+            if (Number.isNaN(parsed.getTime())) {
+                return escapeHTML(date);
+            }
+
+            return parsed.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+
+        function renderFilters() {
+
+            const categories = [
+                "All",
+                ...new Set(
+                    archiveEntries
+                        .map(entry => entry.category)
+                        .filter(Boolean)
+                )
+            ];
+
+            filters.innerHTML = categories.map(category => `
+                <button
+                    class="archive-filter ${category === activeCategory ? "active" : ""}"
+                    data-category="${escapeHTML(category)}">
+
+                    ${escapeHTML(category)}
+
+                </button>
+            `).join("");
+
+            filters.querySelectorAll("button").forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    activeCategory = button.dataset.category;
+
+                    renderFilters();
+                    renderEntries();
+
+                });
+
+            });
+
+        }
+
+
+        function renderEntries() {
+
+            const sortedEntries = [...archiveEntries]
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+            const visibleEntries = sortedEntries.filter(entry => {
+
+                return activeCategory === "All" ||
+                    entry.category === activeCategory;
+
+            });
+
+
+            if (visibleEntries.length === 0) {
+
+                grid.innerHTML = `
+                    <div class="archive-empty" style="grid-column: 1 / -1;">
+                        <h3>No entries found.</h3>
+                        <p>There are currently no publications in this category.</p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML = visibleEntries.map(entry => {
+
+                const image = entry.image
+                    ? `<img
+                        class="archive-card-image"
+                        src="${escapeHTML(entry.image)}"
+                        alt="${escapeHTML(entry.imageAlt || entry.title)}"
+                        loading="lazy">`
+                    : "";
+
+                const link = entry.link
+                    ? `<a
+                        class="archive-card-link"
+                        href="${escapeHTML(entry.link)}"
+                        ${/^https?:\/\//i.test(entry.link)
+                            ? 'target="_blank" rel="noopener noreferrer"'
+                            : ''}>
+                        View publication →
+                    </a>`
+                    : "";
+
+
+                return `
+
+                    <article class="archive-card">
+
+                        ${image}
+
+                        <div class="archive-card-content">
+
+                            <div class="archive-card-meta">
+
+                                <span class="archive-card-category">
+                                    ${escapeHTML(entry.category)}
+                                </span>
+
+                                <span>·</span>
+
+                                <span>
+                                    ${formatDate(entry.date)}
+                                </span>
+
+                            </div>
+
+
+                            <h3>
+                                ${escapeHTML(entry.title)}
+                            </h3>
+
+
+                            <p class="archive-card-description">
+                                ${escapeHTML(entry.description)}
+                            </p>
+
+
+                            ${link}
+
+                        </div>
+
+                    </article>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+        /* INITIALIZE */
+
+        renderFilters();
+        renderEntries();
+
+
+        /* COPYRIGHT YEAR */
+
         document.getElementById("year").textContent =
             new Date().getFullYear();
+
     </script>
 
 </body>
