@@ -1,1 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="preload" as="image" href="../backgroundfreeze.png" fetchpriority="high">
+
+    <title>Archive | Fun_Studio15</title>
+
+    <meta property="og:site_name" content="Fun_Studio15" />
+
+    <link rel="icon" type="image/jpeg" href="../Logo_LowRes.jpg">
+    <link rel="apple-touch-icon" href="../Logo_LowRes.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Fun_Studio15 Archive",
+        "url": "https://funstudio15.github.io/fun-studio15/archive/"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body style="min-height:100vh; display:flex; flex-direction:column;">
+
+    <video
+        class="background-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="../backgroundfreeze.png">
+
+        <source src="../background.mp4" type="video/mp4">
+    </video>
+
+    <main style="flex:1;">
+    </main>
+
+    <footer style="margin-top:auto;">
+        © 2024–<span id="year"></span> Fun_Studio15
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
