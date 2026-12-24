@@ -5,30 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="preload" as="image" href="../../backgroundfreeze.png" fetchpriority="high">
+    <link rel="preload" as="image" href="../backgroundfreeze.png">
 
-    <title>2026 Archive | Fun_Studio15</title>
+    <title>Archive | Fun_Studio15</title>
 
-    <meta name="description" content="The Fun_Studio15 archive for 2026.">
     <meta property="og:site_name" content="Fun_Studio15">
 
-    <link rel="icon" type="image/jpeg" href="../../Logo_LowRes.jpg">
-    <link rel="apple-touch-icon" href="../../Logo_LowRes.jpg">
+    <link rel="icon" type="image/jpeg" href="../Logo_LowRes.jpg">
+    <link rel="apple-touch-icon" href="../Logo_LowRes.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Fun_Studio15 Archive",
+        "url": "https://funstudio15.github.io/fun-studio15/archive/"
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../style.css">
 
     <style>
 
 /* ==============================
-   INTRO
+   ARCHIVE INTRO
 ============================== */
 
-.year-intro {
+.archive-intro {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -47,7 +55,7 @@
     animation: intro-blur 2.4s ease forwards;
 }
 
-.year-intro h1 {
+.archive-intro h1 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(42px, 7vw, 72px);
     font-weight: 700;
@@ -60,6 +68,11 @@
 
     animation: intro-title 2.4s cubic-bezier(.76, 0, .24, 1) forwards;
 }
+
+
+/* ==============================
+   INTRO ANIMATIONS
+============================== */
 
 @keyframes intro-title {
     0% {
@@ -98,198 +111,119 @@
 
 
 /* ==============================
-   PAGE LAYOUT
+   ARCHIVE LAYOUT
 ============================== */
 
-.year-content {
-    width: min(1100px, 90%);
+.archive-content {
+    width: min(760px, 88%);
     margin: 0 auto;
-    padding-top: clamp(150px, 22vh, 230px);
-    padding-bottom: 80px;
+
+    padding-top: 33vh;
+    padding-bottom: 90px;
 }
 
-.archive-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-
-    color: #aaa;
-    text-decoration: none;
-
+.archive-label {
     font-family: 'Fira Sans', sans-serif;
-    font-size: 13px;
+    font-size: 11px;
 
-    transition: color 0.2s ease;
-}
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 
-.archive-back:hover {
-    color: white;
-}
-
-.year-heading {
-    margin-top: 35px;
-    margin-bottom: 35px;
-}
-
-.year-heading h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 5vw, 48px);
-    margin: 0;
-}
-
-.year-heading p {
-    margin-top: 8px;
     color: #999;
-    font-size: 14px;
+
+    margin-bottom: 20px;
 }
 
 
 /* ==============================
-   CATEGORY FILTERS
+   YEAR SELECTION
 ============================== */
 
-.archive-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    margin-bottom: 35px;
-}
-
-.archive-filter {
-    border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(20,20,20,0.25);
-
-    color: #aaa;
-
-    padding: 9px 16px;
-    border-radius: 4px;
-
-    font-family: 'Fira Sans', sans-serif;
-    font-size: 12px;
-
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.archive-filter:hover,
-.archive-filter.active {
-    color: white;
-    border-color: rgba(255,255,255,0.55);
-    background: rgba(255,255,255,0.09);
-}
-
-
-/* ==============================
-   ENTRY GRID
-============================== */
-
-.archive-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-}
-
-.archive-card {
+.archive-years {
     display: flex;
     flex-direction: column;
-
-    min-width: 0;
-
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(10,10,10,0.25);
-
-    border-radius: 5px;
-    overflow: hidden;
-
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease;
 }
 
-.archive-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255,255,255,0.3);
-    background: rgba(10,10,10,0.4);
-}
-
-.archive-card-image {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-}
-
-.archive-card-content {
-    padding: 20px;
-}
-
-.archive-card-meta {
+.archive-year {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
 
-    color: #999;
-    font-size: 11px;
-    font-family: 'Fira Sans', sans-serif;
-
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-}
-
-.archive-card-category {
-    color: #ddd;
-}
-
-.archive-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-
-    margin: 14px 0 9px;
-}
-
-.archive-card-description {
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.65;
-}
-
-.archive-card-link {
-    display: inline-block;
-    margin-top: 18px;
-
-    color: #ddd;
-    font-size: 12px;
+    padding: 23px 4px;
 
     text-decoration: none;
+    color: white;
+
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+
+    transition:
+        padding 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.archive-year:first-child {
+    border-top: 1px solid rgba(255,255,255,0.16);
+}
+
+.archive-year:hover {
+    padding-left: 13px;
+    padding-right: 13px;
+
+    border-color: rgba(255,255,255,0.5);
+}
+
+.archive-year-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 700;
+
+    letter-spacing: 0.02em;
+}
+
+.archive-year-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #888;
+
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 0.12em;
+
     transition: color 0.2s ease;
 }
 
-.archive-card-link:hover {
+.archive-year:hover .archive-year-action {
     color: white;
+}
+
+.archive-year-arrow {
+    font-size: 19px;
+    transition: transform 0.2s ease;
+}
+
+.archive-year:hover .archive-year-arrow {
+    transform: translate(3px, -3px);
 }
 
 
 /* ==============================
-   EMPTY STATE
+   EMPTY / ERROR STATE
 ============================== */
 
-.archive-empty {
-    padding: 65px 20px;
+.archive-status {
+    padding: 25px 4px;
 
-    text-align: center;
-    border: 1px solid rgba(255,255,255,0.12);
-
-    color: #999;
+    color: #888;
+    font-family: 'Fira Sans', sans-serif;
     font-size: 13px;
+    line-height: 1.7;
 }
 
-.archive-empty h3 {
+.archive-status a {
     color: white;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
-    margin-bottom: 10px;
 }
 
 
@@ -297,13 +231,17 @@
    RESPONSIVE
 ============================== */
 
-@media (max-width: 650px) {
-    .archive-grid {
-        grid-template-columns: 1fr;
+@media (max-width: 600px) {
+    .archive-content {
+        padding-top: 32vh;
     }
 
-    .year-heading {
-        margin-top: 25px;
+    .archive-year {
+        padding: 19px 2px;
+    }
+
+    .archive-year-action {
+        gap: 7px;
     }
 }
 
@@ -313,17 +251,22 @@
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .year-intro {
+    .archive-intro {
         animation: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: transparent;
     }
 
-    .year-intro h1 {
+    .archive-intro h1 {
         animation: none;
         opacity: 1;
         transform: translateY(-37vh);
+    }
+
+    .archive-year,
+    .archive-year-arrow {
+        transition: none;
     }
 }
 
@@ -343,17 +286,17 @@
         loop
         playsinline
         preload="auto"
-        poster="../../backgroundfreeze.png">
+        poster="../backgroundfreeze.png">
 
-        <source src="../../background.mp4" type="video/mp4">
+        <source src="../background.mp4" type="video/mp4">
 
     </video>
 
 
-    <!-- YEAR INTRO -->
+    <!-- ARCHIVE INTRO -->
 
-    <div class="year-intro">
-        <h1>2026</h1>
+    <div class="archive-intro">
+        <h1>ARCHIVE</h1>
     </div>
 
 
@@ -361,28 +304,21 @@
 
     <main style="flex: 1;">
 
-        <div class="year-content">
+        <section class="archive-content">
 
-            <a class="archive-back" href="../">
-                ← ALL YEARS
-            </a>
-
-            <div class="year-heading">
-                <h2>2026</h2>
-                <p>Archive of Fun_Studio15 publications.</p>
+            <div class="archive-label">
+                SELECT A YEAR
             </div>
 
+            <div class="archive-years" id="archiveYears">
 
-            <!-- CATEGORY FILTERS -->
+                <div class="archive-status">
+                    Loading archive...
+                </div>
 
-            <div class="archive-filters" id="archiveFilters"></div>
+            </div>
 
-
-            <!-- ENTRIES -->
-
-            <div class="archive-grid" id="archiveGrid"></div>
-
-        </div>
+        </section>
 
     </main>
 
@@ -390,7 +326,11 @@
     <!-- FOOTER -->
 
     <footer style="margin-top: auto;">
+
         © 2024–<span id="year"></span> Fun_Studio15
+        <span class="footer-divider">·</span>
+        <a href="../privacy.html">Privacy Policy</a>
+
     </footer>
 
 
@@ -399,207 +339,109 @@
     <script>
 
         /* ==============================
-           ADD NEW ENTRIES HERE
+           CONFIGURATION
         ============================== */
 
-        const archiveEntries = [
+        const GITHUB_API =
+            "https://api.github.com/repos/FunStudio15/fun-studio15/contents/archive";
 
-            /*
-            EXAMPLE:
-
-            {
-                date: "2026-12-24",
-                category: "News",
-                title: "Example News",
-                description: "Description of your publication.",
-                image: "../../assets/images/example.png",
-                link: "https://example.com"
-            },
-
-            AVAILABLE CATEGORIES:
-            News
-            Media
-            Projects
-            Releases
-
-            image and link are optional.
-            */
-
-        ];
+        const FALLBACK_YEARS = ["2026"];
 
 
         /* ==============================
-           ARCHIVE RENDERING
+           RENDER YEARS
         ============================== */
 
-        const grid = document.getElementById("archiveGrid");
-        const filters = document.getElementById("archiveFilters");
-
-        let activeCategory = "All";
+        const archiveContainer =
+            document.getElementById("archiveYears");
 
 
-        function escapeHTML(value) {
-            return String(value ?? "").replace(/[&<>"']/g, char => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            })[char]);
-        }
+        function renderYears(years) {
 
+            if (years.length === 0) {
 
-        function formatDate(date) {
-            const parsed = new Date(date + "T12:00:00");
-
-            if (Number.isNaN(parsed.getTime())) {
-                return escapeHTML(date);
-            }
-
-            return parsed.toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric"
-            });
-        }
-
-
-        function renderFilters() {
-
-            const categories = [
-                "All",
-                ...new Set(
-                    archiveEntries
-                        .map(entry => entry.category)
-                        .filter(Boolean)
-                )
-            ];
-
-            filters.innerHTML = categories.map(category => `
-                <button
-                    class="archive-filter ${category === activeCategory ? "active" : ""}"
-                    data-category="${escapeHTML(category)}">
-
-                    ${escapeHTML(category)}
-
-                </button>
-            `).join("");
-
-            filters.querySelectorAll("button").forEach(button => {
-
-                button.addEventListener("click", () => {
-
-                    activeCategory = button.dataset.category;
-
-                    renderFilters();
-                    renderEntries();
-
-                });
-
-            });
-
-        }
-
-
-        function renderEntries() {
-
-            const sortedEntries = [...archiveEntries]
-                .sort((a, b) => b.date.localeCompare(a.date));
-
-            const visibleEntries = sortedEntries.filter(entry => {
-
-                return activeCategory === "All" ||
-                    entry.category === activeCategory;
-
-            });
-
-
-            if (visibleEntries.length === 0) {
-
-                grid.innerHTML = `
-                    <div class="archive-empty" style="grid-column: 1 / -1;">
-                        <h3>No entries found.</h3>
-                        <p>There are currently no publications in this category.</p>
+                archiveContainer.innerHTML = `
+                    <div class="archive-status">
+                        No archive years available yet.
                     </div>
                 `;
 
                 return;
-
             }
 
+            archiveContainer.innerHTML = years.map(year => `
 
-            grid.innerHTML = visibleEntries.map(entry => {
+                <a class="archive-year" href="./${year}/">
 
-                const image = entry.image
-                    ? `<img
-                        class="archive-card-image"
-                        src="${escapeHTML(entry.image)}"
-                        alt="${escapeHTML(entry.imageAlt || entry.title)}"
-                        loading="lazy">`
-                    : "";
+                    <span class="archive-year-number">
+                        ${year}
+                    </span>
 
-                const link = entry.link
-                    ? `<a
-                        class="archive-card-link"
-                        href="${escapeHTML(entry.link)}"
-                        ${/^https?:\/\//i.test(entry.link)
-                            ? 'target="_blank" rel="noopener noreferrer"'
-                            : ''}>
-                        View publication →
-                    </a>`
-                    : "";
+                    <span class="archive-year-action">
+                        VIEW ARCHIVE
 
+                        <span class="archive-year-arrow">
+                            ↗
+                        </span>
+                    </span>
 
-                return `
+                </a>
 
-                    <article class="archive-card">
-
-                        ${image}
-
-                        <div class="archive-card-content">
-
-                            <div class="archive-card-meta">
-
-                                <span class="archive-card-category">
-                                    ${escapeHTML(entry.category)}
-                                </span>
-
-                                <span>·</span>
-
-                                <span>
-                                    ${formatDate(entry.date)}
-                                </span>
-
-                            </div>
-
-
-                            <h3>
-                                ${escapeHTML(entry.title)}
-                            </h3>
-
-
-                            <p class="archive-card-description">
-                                ${escapeHTML(entry.description)}
-                            </p>
-
-
-                            ${link}
-
-                        </div>
-
-                    </article>
-
-                `;
-
-            }).join("");
+            `).join("");
 
         }
 
 
-        /* INITIALIZE */
+        /* ==============================
+           SCAN GITHUB FOLDERS
+        ============================== */
 
-        renderFilters();
-        renderEntries();
+        async function loadArchiveYears() {
+
+            try {
+
+                const response = await fetch(GITHUB_API, {
+                    headers: {
+                        "Accept": "application/vnd.github+json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("GitHub API request failed");
+                }
+
+                const contents = await response.json();
+
+                const years = contents
+
+                    .filter(item =>
+                        item.type === "dir" &&
+                        /^\d{4}$/.test(item.name)
+                    )
+
+                    .map(item => item.name)
+
+                    .sort((a, b) => Number(b) - Number(a));
+
+
+                renderYears(years);
+
+            } catch (error) {
+
+                console.error("Archive loading failed:", error);
+
+                renderYears(FALLBACK_YEARS);
+
+            }
+
+        }
+
+
+        /* ==============================
+           INITIALIZE
+        ============================== */
+
+        loadArchiveYears();
 
 
         /* COPYRIGHT YEAR */
