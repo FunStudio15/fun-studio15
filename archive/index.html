@@ -31,9 +31,7 @@
 
     <style>
 
-/* ==============================
-   ARCHIVE INTRO
-============================== */
+/* ARCHIVE INTRO */
 
 .archive-intro {
     position: fixed;
@@ -44,26 +42,22 @@
     align-items: center;
     justify-content: center;
 
-    background: rgba(5, 6, 9, 0.96);
+    background: rgba(10, 12, 16, 0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
     pointer-events: none;
 
-    animation: intro-background 2.4s ease forwards;
-}
-
-.archive-intro-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
+    animation: intro-blur 2.4s ease forwards;
 }
 
 .archive-intro h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(42px, 8vw, 82px);
+    font-size: clamp(42px, 7vw, 72px);
     font-weight: 700;
 
-    letter-spacing: 0.12em;
+    letter-spacing: 0.07em;
     color: white;
 
     margin: 0;
@@ -72,90 +66,61 @@
     animation: intro-title 2.4s cubic-bezier(.76, 0, .24, 1) forwards;
 }
 
-.archive-loading {
-    font-family: 'Fira Sans', sans-serif;
-    font-size: 11px;
 
-    letter-spacing: 0.2em;
-    color: #888;
-
-    animation: loading-fade 0.8s ease forwards;
-}
-
-
-/* ==============================
-   ANIMATIONS
-============================== */
+/* ANIMATIONS */
 
 @keyframes intro-title {
-
     0% {
         opacity: 0;
-        transform: translateY(20px) scale(0.96);
+        transform: translateY(15px);
     }
 
-    25% {
+    20% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 
     55% {
         opacity: 1;
+        transform: translateY(0);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(-37vh) scale(0.72);
+        transform: translateY(-37vh);
     }
-
 }
 
-@keyframes intro-background {
-
-    0%, 55% {
-        background: rgba(5, 6, 9, 0.96);
+@keyframes intro-blur {
+    0%, 45% {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: rgba(10, 12, 16, 0.12);
     }
 
     100% {
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
         background: transparent;
     }
-
-}
-
-@keyframes loading-fade {
-
-    0%, 40% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-    }
-
 }
 
 
-/* ==============================
-   REDUCED MOTION
-============================== */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
     .archive-intro {
         animation: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         background: transparent;
     }
 
     .archive-intro h1 {
         animation: none;
         opacity: 1;
-        transform: translateY(-37vh) scale(0.72);
+        transform: translateY(-37vh);
     }
-
-    .archive-loading {
-        display: none;
-    }
-
 }
 
     </style>
@@ -163,7 +128,6 @@
 
 
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
-
 
     <!-- BACKGROUND VIDEO -->
 
@@ -184,17 +148,7 @@
     <!-- ARCHIVE INTRO -->
 
     <div class="archive-intro">
-
-        <div class="archive-intro-content">
-
-            <span class="archive-loading">
-                INITIALIZING...
-            </span>
-
-            <h1>ARCHIVE</h1>
-
-        </div>
-
+        <h1>ARCHIVE</h1>
     </div>
 
 
@@ -208,21 +162,16 @@
     <!-- FOOTER -->
 
     <footer style="margin-top: auto;">
-
         © 2024–<span id="year"></span> Fun_Studio15
-
     </footer>
 
 
     <!-- YEAR SYSTEM -->
 
     <script>
-
         document.getElementById("year").textContent =
             new Date().getFullYear();
-
     </script>
-
 
 </body>
 </html>
